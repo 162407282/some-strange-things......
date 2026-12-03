@@ -16,29 +16,74 @@ int main(){
     long long pt = 0;
     while(temp != EOF){
         temp = fgetc(fp);
+        con:
         if(temp == EOF)break;
         count++;
         if(temp=='+'){
-            printf("p[pt]++;\n");
-            continue;
+            int count = 1;
+            while(1){
+                temp = fgetc(fp);
+                if(temp=='+')
+                    count++;
+                else{
+                    if(count>1)
+                        printf("p[pt]+=%d;\n",count);
+                    else
+                        printf("p[pt]++;\n");
+                    goto con;
+                }
+            }
         }
         if(temp=='-'){
-            printf("p[pt]--;\n");
-            continue;
+            int count = 1;
+            while(1){
+                temp = fgetc(fp);
+                if(temp=='-')
+                    count++;
+                else{
+                    if(count>1)
+                        printf("p[pt]-=%d;\n",count);
+                    else
+                        printf("p[pt]--;\n");
+                    goto con;
+                }
+            }
         }
         if(temp=='<'){
-            printf("pt--;\n");
-            pt--;
+            int count = 1;
+            while(1){
+                temp = fgetc(fp);
+                if(temp=='<')
+                    count++;
+                else{
+                    if(count>1)
+                        printf("pt-=%d;\n",count);
+                    else
+                        printf("pt--;\n");
+                    break;
+                }
+            }
             if(pt<0)
                 printf("指针越界@%d，这可能导致意外结果\n",count);
-            continue;
+            goto con;
         }
         if(temp=='>'){
-            printf("pt++;\n");
-            pt++;
+            int count = 1;
+            while(1){
+                temp = fgetc(fp);
+                if(temp=='>')
+                    count++;
+                else{
+                    if(count>1)
+                        printf("pt+=%d;\n",count);
+                    else
+                        printf("pt++;\n");
+                    break;
+                }
+            }
             if(pt>=size)
                 printf("指针越界@%d，这可能导致意外结果\n",count);
-            continue;
+            goto con;
         }
         if(temp==','){
             printf("scanf(\"%%c\",p+pt);\n");
